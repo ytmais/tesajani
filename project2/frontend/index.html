@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <meta name="description" content="A simple task manager. Add tasks, set due dates, and track what you have done.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="app-heading">
+        <h1>Task Manager</h1>
+        <p class="subtitle">Plan your day, one task at a time.</p>
+      </div>
+      <div id="status" class="status status--loading" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Connecting…</span>
+      </div>
+    </header>
+
+    <div id="offline-banner" class="banner" hidden>
+      <p id="banner-text"></p>
+      <button id="retry-button" class="btn btn--ghost" type="button">Retry</button>
+    </div>
+
+    <form id="task-form" class="task-form" autocomplete="off" novalidate>
+      <div class="field field--title">
+        <label for="title-input" class="sr-only">Task title</label>
+        <input id="title-input" name="title" type="text" placeholder="What needs doing?"
+               maxlength="200" required>
+      </div>
+      <div class="field field--due">
+        <label for="due-input" class="sr-only">Due date (optional)</label>
+        <input id="due-input" name="dueDate" type="date">
+      </div>
+      <button id="add-button" class="btn btn--primary" type="submit">Add task</button>
+    </form>
+
+    <p id="form-error" class="form-error" role="alert" hidden></p>
+
+    <section class="tasks-section" aria-labelledby="tasks-heading">
+      <div class="tasks-toolbar">
+        <h2 id="tasks-heading">Tasks</h2>
+        <p id="task-count" class="task-count"></p>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">No tasks yet</p>
+        <p class="empty-text">Add your first task above — it is saved automatically.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
